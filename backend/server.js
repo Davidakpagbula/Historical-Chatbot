@@ -21,8 +21,14 @@ app.post('/api/chat', async (req, res) => {
     // BUG: Partial-word matching issue
     // right now, lowerMsg.includes("hi") triggers words like "this"
     const match = predefinedResponses.find((entry) =>
-        entry.keywords.some((word) => lowerMsg.includes(word))
-);
+        entry.keywords.some((word) => {
+            const keyword = word.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+            const regex = new RegExp(`(^|\\s)${keyword}(?=$|\\s|[.,!?])`, "i");
+
+            return regex.test(lowerMsg);
+        })
+    );
 
 if (match) {
     updatedFavour = Math.max(0, Math.min(100, updatedFavour + match.favourChange));
