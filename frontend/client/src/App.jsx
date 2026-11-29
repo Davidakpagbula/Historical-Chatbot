@@ -15,6 +15,16 @@ const DEFAULT_SETTINGS = {
   titleDomain: ""
 };
 
+// Get the time for the timestamps
+const getTimestamp = () => new Date().toISOString();
+const formatTimestamp = (timestamp) =>
+  new Date(timestamp).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit"
+  });
+// add a delay for the chatbot
+const BOT_RESPONSE_DELAY_MS = 3000;
+
 export default function App() {
   const [settings, setSettings] = useState(() => {
     try {
@@ -26,8 +36,8 @@ export default function App() {
   });
 
   // Contains the history of the convo as an array of msg objects
-  const [messages, setMessages] = useState([
-    { id: 1, sender: "bot", text: "Speak." }
+  const [messages, setMessages] = useState(() => [
+    { id: 1, sender: "bot", text: "Speak.", timestamp: getTimestamp() }
   ]);
   const [input, setInput] = useState("");
   const [userName, setUserName] = useState("");
@@ -86,7 +96,7 @@ export default function App() {
         if (!Array.isArray(data.suggestions)) {
           throw new Error("Suggestion response did not contain a suggestions array");
         }
-
+        // add up to three clickable suggested prompts
         setMessages((prev) =>
           prev.map((message, index) =>
             index === 0 && message.sender === "bot"
@@ -142,7 +152,10 @@ export default function App() {
     setIsBanished(false);
     const pardonText =
       "Your $30 tribute is accepted into the Royal Treasury. By Imperial Grace, your banishment is lifted—tread carefully!";
-    setMessages((prev) => [...prev, { id: Date.now(), sender: "bot", text: pardonText }]);
+    setMessages((prev) => [
+      ...prev,
+      { id: Date.now(), sender: "bot", text: pardonText, timestamp: getTimestamp() }
+    ]);
     speakReply(pardonText);
   };
 
@@ -162,7 +175,8 @@ export default function App() {
     const userMessage = {
       id: Date.now(),
       sender: "user",
-      text: currentInput
+      text: currentInput,
+      timestamp: getTimestamp()
     };
 
     setMessages((prev) => [...prev, userMessage]);
@@ -193,6 +207,8 @@ export default function App() {
       setIsServerOnline(true);
       const data = await response.json();
 
+      await new Promise((resolve) => setTimeout(resolve, BOT_RESPONSE_DELAY_MS));
+
       // display the actual backend response
       setMessages((prev) => [
         ...prev,
@@ -200,6 +216,7 @@ export default function App() {
           id: Date.now() + 1,
           sender: "bot",
           text: data.reply,
+          timestamp: getTimestamp(),
           suggestions: Array.isArray(data.suggestions)
             ? data.suggestions.slice(0, 3)
             : []
@@ -228,7 +245,8 @@ export default function App() {
         {
           id: Date.now() + 1,
           sender: "bot",
-          text: offlineText
+          text: offlineText,
+          timestamp: getTimestamp()
         }
       ]);
       speakReply(offlineText);
@@ -237,8 +255,11 @@ export default function App() {
     }
   };
 
+  // handle the start of the chat
   const handleClear = () => {
-    setMessages([{ id: Date.now(), sender: "bot", text: "Speak." }]);
+    setMessages([
+      { id: Date.now(), sender: "bot", text: "Speak.", timestamp: getTimestamp() }
+    ]);
     setNortonDollars(0);
     setImperialFavour(50);
     setIsBanished(false);
@@ -324,6 +345,9 @@ export default function App() {
                 {msg.sender === "bot" ? "Emperor Norton I" : titledSpeaker}
               </span>
               <div className="message-bubble">{msg.text}</div>
+              <time className="message-time" dateTime={msg.timestamp}>
+                {formatTimestamp(msg.timestamp)}
+              </time>
               {msg.sender === "bot" &&
                 index === messages.length - 1 &&
                 !isTyping &&
