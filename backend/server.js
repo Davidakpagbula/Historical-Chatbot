@@ -1,7 +1,11 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
-const { predefinedResponses } = require('./responses');
+const {
+  predefinedResponses,
+  defaultSuggestions,
+  contextualSuggestions
+} = require('./responses');
 
 const app = express();
 app.use(cors());
@@ -12,8 +16,19 @@ function matchesKeyword(text, keyword) {
   return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
 }
 
+function getSuggestions(message) {
+  const topic = contextualSuggestions.find((suggestionSet) =>
+    suggestionSet.keywords.some((keyword) => matchesKeyword(message, keyword))
+  );
+  return (topic?.prompts || defaultSuggestions).slice(0, 3);
+}
+
 app.get('/', (req, res) => {
   res.json({ status: 'online' });
+});
+
+app.get('/api/suggestions', (req, res) => {
+  res.json({ suggestions: defaultSuggestions.slice(0, 3) });
 });
 
 app.post('/api/chat', async (req, res) => {
@@ -34,7 +49,8 @@ app.post('/api/chat', async (req, res) => {
       reply: `Silence! You are BANISHED from the Empire, ${fullTitle}. Pay $30 Norton Dollars for a Royal Pardon or reset your audience.`,
       imperialFavour: 0,
       nortonDollars: updatedDollars,
-      banished: true
+      banished: true,
+      suggestions: []
     });
   }
 
@@ -52,7 +68,8 @@ app.post('/api/chat', async (req, res) => {
     reply: banishedReply,
     imperialFavour: 0,
     nortonDollars: updatedDollars,
-    banished: true
+    banished: true,
+    suggestions: []
     });
     }
 
@@ -69,7 +86,8 @@ app.post('/api/chat', async (req, res) => {
       reply: chosenReply,
       imperialFavour: updatedFavour,
       nortonDollars: updatedDollars,
-      banished: false
+      banished: false,
+      suggestions: getSuggestions(message)
     });
   }
 
@@ -84,7 +102,8 @@ app.post('/api/chat', async (req, res) => {
     reply: fallbackReply,
     imperialFavour: updatedFavour,
     nortonDollars: updatedDollars,
-    banished: false
+    banished: false,
+    suggestions: getSuggestions(message)
   });
 });
 

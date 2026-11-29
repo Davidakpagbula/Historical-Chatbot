@@ -74,6 +74,34 @@ export default function App() {
     inputRef.current?.focus();
   }, []);
 
+  useEffect(() => {
+    const loadSuggestions = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/suggestions");
+        if (!response.ok) {
+          throw new Error(`Suggestion request failed: ${response.status}`);
+        }
+
+        const data = await response.json();
+        if (!Array.isArray(data.suggestions)) {
+          throw new Error("Suggestion response did not contain a suggestions array");
+        }
+
+        setMessages((prev) =>
+          prev.map((message, index) =>
+            index === 0 && message.sender === "bot"
+              ? { ...message, suggestions: data.suggestions.slice(0, 3) }
+              : message
+          )
+        );
+      } catch (error) {
+        console.error("Suggestion load error:", error);
+      }
+    };
+
+    loadSuggestions();
+  }, []);
+
    const speakReply = (text) => {
   if (!settings.voiceNarration || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
@@ -118,16 +146,16 @@ export default function App() {
     speakReply(pardonText);
   };
 
-  const handleSend = async (e) => {
-    e.preventDefault();
+  const handleSend = async (e, messageOverride) => {
+    e?.preventDefault();
 
-    if (!input.trim() || isTyping) return;
+    const currentInput = messageOverride ?? input;
+    if (!currentInput.trim() || isTyping) return;
 
     if (!isNameSet && userName.trim()) {
       setIsNameSet(true);
     }
 
-    const currentInput = input;
     const currentSpeaker = displayName;
     const nextDollars = nortonDollars + 10;
 
@@ -171,7 +199,10 @@ export default function App() {
         {
           id: Date.now() + 1,
           sender: "bot",
-          text: data.reply
+          text: data.reply,
+          suggestions: Array.isArray(data.suggestions)
+            ? data.suggestions.slice(0, 3)
+            : []
         }
       ]);
 
@@ -280,7 +311,7 @@ export default function App() {
 
       {/* Main chat area */}
       <div className="chat-window">
-        {messages.map((msg) => (
+        {messages.map((msg, index) => (
           <div key={msg.id} className={`message-row ${msg.sender}`}>
             {/* rendering Norton's profile picture beside each bot message, for that messaging app aesthetic */}
             {msg.sender === "bot" && (
@@ -293,6 +324,24 @@ export default function App() {
                 {msg.sender === "bot" ? "Emperor Norton I" : titledSpeaker}
               </span>
               <div className="message-bubble">{msg.text}</div>
+              {msg.sender === "bot" &&
+                index === messages.length - 1 &&
+                !isTyping &&
+                msg.suggestions?.length > 0 && (
+                  <div className="suggested-prompts" role="group" aria-label="Suggested replies">
+                    {msg.suggestions.slice(0, 3).map((prompt) => (
+                      <button
+                        key={prompt}
+                        type="button"
+                        className="suggested-prompt"
+                        onClick={() => handleSend(undefined, prompt)}
+                        disabled={isBanished}
+                      >
+                        {prompt}
+                      </button>
+                    ))}
+                  </div>
+                )}
             </div>
           </div>
         ))}

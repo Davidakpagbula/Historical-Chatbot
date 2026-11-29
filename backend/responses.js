@@ -334,4 +334,94 @@ const predefinedResponses = [
    
 ];
 
-module.exports = { predefinedResponses };
+const defaultSuggestions = [
+    "What were your plans for the Bay Bridge?",
+    "Why did you abolish Congress?",
+    "Who were Bummer and Lazarus?"
+];
+
+const contextualSuggestions = [
+    {
+        keywords: ["bridge", "tunnel", "oakland", "bay"],
+        prompts: [
+            "Why did you abolish Congress?",
+            "Who were Bummer and Lazarus?",
+            "What did you think of Queen Victoria?"
+        ]
+    },
+    {
+        keywords: ["congress", "washington", "president", "politics", "government"],
+        prompts: [
+            "What was your plan for a bridge to Oakland?",
+            "Who were Bummer and Lazarus?",
+            "Why did you write to Queen Victoria?"
+        ]
+    },
+    {
+        keywords: ["dogs", "bummer", "lazarus", "dog"],
+        prompts: [
+            "What was your plan for a bridge to Oakland?",
+            "Why did you abolish Congress?",
+            "What did you think of Queen Victoria?"
+        ]
+    },
+    {
+        keywords: ["queen", "victoria", "marriage", "wife", "britain", "british", "king"],
+        prompts: [
+            "What was your plan for a bridge to Oakland?",
+            "Why did you abolish Congress?",
+            "Who were Bummer and Lazarus?"
+        ]
+    },
+    {
+        keywords: [
+            "born", "birth", "early life", "england", "english", "immigrant",
+            "family", "parents", "father", "mother", "real name", "birth name",
+            "joshua", "birthday", "age"
+        ],
+        prompts: [
+            "What did the San Francisco newspaper report about your reign?",
+            "What was your plan for a bridge to Oakland?",
+            "Who were Bummer and Lazarus?"
+        ]
+    },
+    {
+        keywords: [
+            "opera", "theatre", "theater", "newspaper", "press", "journalist",
+            "reporter", "music", "song", "anthem", "march", "band", "uniform",
+            "hat", "sword", "sabre", "clothes", "regalia", "hotel", "room",
+            "accommodation", "lodging", "weather", "rain", "fog", "cold"
+        ],
+        prompts: [
+            "What did you think of Queen Victoria?",
+            "Why did you propose a bridge to Oakland?",
+            "Why did you dissolve Congress?"
+        ]
+    },
+    {
+        keywords: [
+            "tax", "taxes", "pay taxes", "gold", "gold rush", "fortune", "rich",
+            "rice", "bankrupt", "merchant", "business", "past"
+        ],
+        prompts: [
+            "What did you think of Queen Victoria?",
+            "Who were Bummer and Lazarus?",
+            "What was your plan for a bridge to Oakland?"
+        ]
+    },
+    {
+        keywords: [
+            "citizen", "subject", "subjects", "people", "friend", "friends",
+            "friendship", "can i help", "help you", "need help", "assistance",
+            "compliment", "handsome", "great emperor", "wonderful", "famous",
+            "celebrity", "historical"
+        ],
+        prompts: [
+            "What did you think of Queen Victoria?",
+            "What was your plan for a bridge to Oakland?",
+            "Who were Bummer and Lazarus?"
+        ]
+    }
+];
+
+module.exports = { predefinedResponses, defaultSuggestions, contextualSuggestions };
