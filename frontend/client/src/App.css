@@ -269,6 +269,36 @@ input {
   letter-spacing: 0.2px;
 }
 
+.suggested-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.suggested-prompt {
+  padding: 5px 9px;
+  background-color: #e3d4b2;
+  color: #162647;
+  border: 1px solid #8b7355;
+  border-radius: 2px;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.suggested-prompt:hover,
+.suggested-prompt:focus-visible {
+  background-color: #162647;
+  color: #f5d77f;
+  outline: none;
+}
+
+.suggested-prompt:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .typing-bubble {
   display: flex;
   gap: 4px;
@@ -469,6 +499,18 @@ body.dark-mode .setting-item {
   background-color: #222d45;
   color: #f5ebd6;
   border-color: #c59b27;
+}
+
+body.dark-mode .suggested-prompt {
+  background-color: #222d45;
+  color: #f5ebd6;
+  border-color: #c59b27;
+}
+
+body.dark-mode .suggested-prompt:hover,
+body.dark-mode .suggested-prompt:focus-visible {
+  background-color: #c59b27;
+  color: #162647;
 }
 
 body.dark-mode .setting-item strong {
