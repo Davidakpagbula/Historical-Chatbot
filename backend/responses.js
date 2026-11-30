@@ -334,6 +334,7 @@ const predefinedResponses = [
    
 ];
 
+// suggested prompt selections
 const defaultSuggestions = [
     "What were your plans for the Bay Bridge?",
     "Why did you abolish Congress?",
