@@ -254,6 +254,14 @@ input {
   box-shadow: 3px 4px 10px rgba(38, 25, 13, 0.24);
 }
 
+.message-time {
+  margin-top: 4px;
+  padding: 0 6px;
+  color: #72685a;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .user .message-bubble {
   background-color: #1e325c;
   color: #fcf6e8;
@@ -518,6 +526,10 @@ body.dark-mode .suggested-prompt:hover,
 body.dark-mode .suggested-prompt:focus-visible {
   background-color: #c59b27;
   color: #162647;
+}
+
+body.dark-mode .message-time {
+  color: #b7ad9a;
 }
 
 body.dark-mode .setting-item strong {

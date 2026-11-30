@@ -99,7 +99,6 @@ export default function App() {
         if (!Array.isArray(data.suggestions)) {
           throw new Error("Suggestion response did not contain a suggestions array");
         }
-
         // add up to three clickable suggested prompts
         setMessages((prev) =>
           prev.map((message, index) =>
