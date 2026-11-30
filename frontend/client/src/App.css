@@ -1,5 +1,9 @@
-body {
+body,
+#root {
+  width: 100%;
+  max-width: none;
   margin: 0;
+  padding: 0;
   background-color: #d8ccb4;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, "Georgia", serif;
 }
@@ -11,48 +15,46 @@ input {
 
 .main_container {
   width: 100%;
-  min-height: 100dvh;
+  height: 100dvh;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  padding: 20px;
+  flex-direction: column;
+  padding: 0;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .chat-container {
   position: relative;
   display: flex;
   flex-direction: column;
-  /* this way, it scales proportionally to viewport while keeping a balanced shape */
-  width: clamp(320px, 55vw, 820px);
-  height: 85dvh;
-  max-height: 900px;
+  width: 100%;
+  height: 100%;
   box-sizing: border-box;
-  border: 4px double #5c4934;
-  border-radius: 2px;
-  box-shadow: 0 12px 28px rgba(36, 24, 14, 0.35);
   background-color: #efe4c8;
   overflow: hidden;
 }
 
+
 .chat-header {
-  background-color: #162647;
+  background: linear-gradient(180deg, #1b2f56 0%, #12203d 100%);
   border-bottom: 4px double #c59b27;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
   color: #f5ebd6;
-  padding: 15px 18px;
-  display: flex;
-  justify-content: space-between;
+  padding: 16px clamp(14px, 4vw, 6%);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  gap: 12px;
 }
 
 .chat-header h1 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+  color: #fae6a8;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, "Georgia", serif;
   font-variant: small-caps;
-  letter-spacing: 1.2px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+  letter-spacing: 2px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
 }
 
 .clear-btn {
@@ -201,12 +203,15 @@ input {
 }
 
 /* The Profile Picture that renders with each msg */
-.msg-avatar .avatar {
-  --avatar-size: 20px;
-  border: 1.5px solid #c59b27;
-  box-shadow: 0 2px 6px rgba(36, 24, 14, 0.25);
+.msg-avatar .avatar,
+.msg-avatar img {
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border: 2px solid #c59b27;
 }
 
+/* The message box and timestamp */
 .message-group {
   display: flex;
   flex-direction: column;
@@ -269,6 +274,7 @@ input {
   letter-spacing: 0.2px;
 }
 
+/* clickable suggested prompt */
 .suggested-prompts {
   display: flex;
   flex-wrap: wrap;
@@ -427,9 +433,10 @@ input {
 /* Header Online (Green) / Offline (Red) / Banished (Gold) Dot */
 .header-title-group {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  text-align: center;
+  gap: 4px;
 }
 
 .court-status {
@@ -539,5 +546,222 @@ html[data-text-scale="large"] {
 html[data-text-scale="xlarge"] {
   font-size: 21px;
 }
+
+/* Center inner tracks nicely on ultrawide screens while keeping full-bleed background */
+.chat-window {
+  padding: 20px clamp(14px, 6vw, 12%);
+}
+
+.message-group {
+  max-width: min(75%, 720px);
+}
+
+.name-bar,
+.name-status,
+.input-area {
+  padding-left: clamp(12px, 6vw, 12%);
+  padding-right: clamp(12px, 6vw, 12%);
+}
+
+/* Mobile & narrow screen adjustments */
+@media (max-width: 600px) {
+  .chat-header {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .chat-header h1 {
+    font-size: 1rem;
+  }
+
+  .stats-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+
+  .favour-display {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .favour-bar-track {
+    width: 100%;
+  }
+
+  .message-group {
+    max-width: 85%;
+  }
+
+  .navbar {
+    padding: 10px 12px;
+  }
+
+  .nav-links {
+    gap: 14px;
+    font-size: 0.9rem;
+  }
+}
+
+/* --- Subtitle & Message Timestamps --- */
+.header-subtitle {
+  margin: 0;
+  font-size: clamp(0.76rem, 1.1vw, 0.9rem);
+  font-style: italic;
+  color: #e2cfa4;
+  letter-spacing: 0.6px;
+}
+
+.message-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.message-row.user .message-meta {
+  flex-direction: row-reverse;
+}
+
+.msg-timestamp {
+  font-size: 0.72rem;
+  color: #7c6a52;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body.dark-mode .msg-timestamp {
+  color: #9ca3af;
+}
+
+/* --- Modern Polish & Full-Width Proportions --- */
+.stats-bar {
+  padding-left: clamp(16px, 5vw, 8%);
+  padding-right: clamp(16px, 5vw, 8%);
+}
+
+.name-bar,
+.name-status,
+.input-area {
+  padding-left: clamp(14px, 12vw, 18%);
+  padding-right: clamp(14px, 12vw, 18%);
+}
+
+.chat-window {
+  padding: 22px clamp(14px, 12vw, 18%);
+}
+
+
+.message-bubble {
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(38, 25, 13, 0.14);
+}
+
+.suggested-prompt {
+  border-radius: 999px;
+  padding: 5px 12px;
+  transition: all 0.2s ease;
+}
+
+.input-area input,
+.input-area button {
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .header-subtitle {
+    display: none;
+  }
+
+  .chat-header h1 {
+    font-size: 1.15rem;
+  }
+
+  .stats-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .favour-display,
+  .favour-bar-track {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .message-group {
+    max-width: 85%;
+  }
+}
+
+.chat-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.chat-header .court-status {
+  justify-self: start;
+}
+
+.chat-header .clear-btn {
+  justify-self: end;
+}
+
+.header-title-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.header-crest {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.court-banner {
+  align-self: center;
+  text-align: center;
+  max-width: 600px;
+  padding: 12px 20px;
+  margin-bottom: 6px;
+  background-color: rgba(252, 247, 234, 0.78);
+  border: 1px solid #c9b286;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(38, 25, 13, 0.08);
+  color: #4a3825;
+  font-size: 0.86rem;
+}
+
+.court-banner-ornament {
+  display: block;
+  font-variant: small-caps;
+  font-weight: bold;
+  letter-spacing: 1.1px;
+  color: #7a5812;
+  margin-bottom: 4px;
+}
+
+.court-banner p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+body.dark-mode .court-banner {
+  background-color: rgba(31, 42, 66, 0.75);
+  border-color: #46577a;
+  color: #d6c7a9;
+}
+
+body.dark-mode .court-banner-ornament {
+  color: #f5d77f;
+}
+
+
 
 

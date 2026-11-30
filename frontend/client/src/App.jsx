@@ -3,6 +3,8 @@ import { Routes, Route } from "react-router-dom";
 import "./App.css";
 import Avatar from "./components/Profile_pic.jsx";
 import profilePic from "./assets/Norton_profile_pic.jpg";
+import nortonCrest from "./assets/norton-avatar.svg";
+import parchmentBg from "./assets/parchment.svg";
 import Navbar from "./navbar.jsx";
 import Settings from "./pages/Settings.jsx";
 
@@ -15,6 +17,17 @@ const DEFAULT_SETTINGS = {
   titleDomain: ""
 };
 
+// Get the time for the timestamps
+const getTimestamp = () => new Date().toISOString();
+const formatTimestamp = (timestamp) =>
+  new Date(timestamp).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit"
+  });
+
+// Add a delay for the chatbot so the typing indicator is visible
+const BOT_RESPONSE_DELAY_MS = 1500;
+
 export default function App() {
   const [settings, setSettings] = useState(() => {
     try {
@@ -26,8 +39,8 @@ export default function App() {
   });
 
   // Contains the history of the convo as an array of msg objects
-  const [messages, setMessages] = useState([
-    { id: 1, sender: "bot", text: "Speak." }
+  const [messages, setMessages] = useState(() => [
+    { id: 1, sender: "bot", text: "Speak.", timestamp: getTimestamp() }
   ]);
   const [input, setInput] = useState("");
   const [userName, setUserName] = useState("");
@@ -87,6 +100,7 @@ export default function App() {
           throw new Error("Suggestion response did not contain a suggestions array");
         }
 
+        // add up to three clickable suggested prompts
         setMessages((prev) =>
           prev.map((message, index) =>
             index === 0 && message.sender === "bot"
@@ -102,16 +116,14 @@ export default function App() {
     loadSuggestions();
   }, []);
 
-   const speakReply = (text) => {
-  if (!settings.voiceNarration || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.pitch = 0.92; // slightly deeper tone
-  utterance.volume = settings.voiceVolume ?? 1;
-  window.speechSynthesis.speak(utterance);
-};
-
-
+  const speakReply = (text) => {
+    if (!settings.voiceNarration || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.pitch = 0.92; // slightly deeper tone
+    utterance.volume = settings.voiceVolume ?? 1;
+    window.speechSynthesis.speak(utterance);
+  };
 
   const handleNameSubmit = (e) => {
     e.preventDefault();
@@ -121,10 +133,10 @@ export default function App() {
   };
 
   const displayName = userName.trim() || "Citizen";
-  const courtTitle = 
+  const courtTitle =
     settings.titleRank && settings.titleDomain
-    ? `${settings.titleRank} ${settings.titleDomain}`
-    : settings.titleRank || "";
+      ? `${settings.titleRank} ${settings.titleDomain}`
+      : settings.titleRank || "";
   const titledSpeaker = courtTitle ? `${courtTitle} ${displayName}` : displayName;
 
   const getEmperorMood = () => {
@@ -142,7 +154,10 @@ export default function App() {
     setIsBanished(false);
     const pardonText =
       "Your $30 tribute is accepted into the Royal Treasury. By Imperial Grace, your banishment is lifted—tread carefully!";
-    setMessages((prev) => [...prev, { id: Date.now(), sender: "bot", text: pardonText }]);
+    setMessages((prev) => [
+      ...prev,
+      { id: Date.now(), sender: "bot", text: pardonText, timestamp: getTimestamp() }
+    ]);
     speakReply(pardonText);
   };
 
@@ -162,7 +177,8 @@ export default function App() {
     const userMessage = {
       id: Date.now(),
       sender: "user",
-      text: currentInput
+      text: currentInput,
+      timestamp: getTimestamp()
     };
 
     setMessages((prev) => [...prev, userMessage]);
@@ -193,6 +209,8 @@ export default function App() {
       setIsServerOnline(true);
       const data = await response.json();
 
+      await new Promise((resolve) => setTimeout(resolve, BOT_RESPONSE_DELAY_MS));
+
       // display the actual backend response
       setMessages((prev) => [
         ...prev,
@@ -200,6 +218,7 @@ export default function App() {
           id: Date.now() + 1,
           sender: "bot",
           text: data.reply,
+          timestamp: getTimestamp(),
           suggestions: Array.isArray(data.suggestions)
             ? data.suggestions.slice(0, 3)
             : []
@@ -208,7 +227,6 @@ export default function App() {
 
       speakReply(data.reply);
 
-      // update Imperial favour
       if (data.imperialFavour !== undefined) {
         setImperialFavour(data.imperialFavour);
       }
@@ -222,13 +240,14 @@ export default function App() {
       console.error("Chat error:", error);
       setIsServerOnline(false);
 
-      const offlineText = "I beg your pardon? try again"; // if you're seeing this, it's likely you're forgetting to start the backend
+      const offlineText = "I beg your pardon? try again";
       setMessages((prev) => [
         ...prev,
         {
           id: Date.now() + 1,
           sender: "bot",
-          text: offlineText
+          text: offlineText,
+          timestamp: getTimestamp()
         }
       ]);
       speakReply(offlineText);
@@ -237,8 +256,11 @@ export default function App() {
     }
   };
 
+  // handle the start of the chat
   const handleClear = () => {
-    setMessages([{ id: Date.now(), sender: "bot", text: "Speak." }]);
+    setMessages([
+      { id: Date.now(), sender: "bot", text: "Speak.", timestamp: getTimestamp() }
+    ]);
     setNortonDollars(0);
     setImperialFavour(50);
     setIsBanished(false);
@@ -255,12 +277,22 @@ export default function App() {
   const chatPage = (
     <>
       <header className="chat-header">
+        <span className={`court-status ${statusClass}`}>
+          <span className="status-dot" /> {statusText}
+        </span>
+
         <div className="header-title-group">
+          <img
+            src={nortonCrest}
+            alt="Imperial Crest of Emperor Norton"
+            className="header-crest"
+          />
           <h1>Speak to Emperor Norton</h1>
-          <span className={`court-status ${statusClass}`}>
-            <span className="status-dot" /> {statusText}
-          </span>
+          <p className="header-subtitle">
+            Emperor of these United States &amp; Protector of Mexico
+          </p>
         </div>
+
         <button onClick={handleClear} className="clear-btn" title="Reset Chat">
           Reset
         </button>
@@ -309,14 +341,36 @@ export default function App() {
         </div>
       )}
 
-      {/* Main chat area */}
-      <div className="chat-window">
+      {/* Main chat area (applying the parchment svg texture in light mode) */}
+      <div
+        className="chat-window"
+        style={
+          !settings.darkMode
+            ? {
+                backgroundImage: `url(${parchmentBg})`,
+                backgroundRepeat: "repeat",
+                backgroundSize: "300px 300px"
+              }
+            : undefined
+        }
+      >
+        {/* little royal decree banner at the top so the canvas doesn't feel so empty */}
+        <div className="court-banner">
+          <span className="court-banner-ornament">
+            ✦ Imperial Court of San Francisco • Est. 1859 ✦
+          </span>
+          <p>
+            Petition His Majesty on the Bay Bridge, Congress, or the realm—mind your
+            manners, and never utter the word <em>&ldquo;Frisco.&rdquo;</em>
+          </p>
+        </div>
+
         {messages.map((msg, index) => (
           <div key={msg.id} className={`message-row ${msg.sender}`}>
             {/* rendering Norton's profile picture beside each bot message, for that messaging app aesthetic */}
             {msg.sender === "bot" && (
               <div className="msg-avatar">
-                <Avatar src={profilePic} />
+                <Avatar src={profilePic} size={106} />
               </div>
             )}
             <div className="message-group">
@@ -324,6 +378,11 @@ export default function App() {
                 {msg.sender === "bot" ? "Emperor Norton I" : titledSpeaker}
               </span>
               <div className="message-bubble">{msg.text}</div>
+              {msg.timestamp && (
+                <time className="message-time" dateTime={msg.timestamp}>
+                  {formatTimestamp(msg.timestamp)}
+                </time>
+              )}
               {msg.sender === "bot" &&
                 index === messages.length - 1 &&
                 !isTyping &&
@@ -350,7 +409,7 @@ export default function App() {
         {isTyping && (
           <div className="message-row bot">
             <div className="msg-avatar">
-              <Avatar src={profilePic} />
+              <Avatar src={profilePic} size={106} />
             </div>
             <div className="message-group">
               <span className="sender-tag">Emperor Norton I</span>
