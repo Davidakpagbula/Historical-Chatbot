@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
+import About from "./About.jsx";
 import Avatar from "./components/Profile_pic.jsx";
 import profilePic from "./assets/Norton_profile_pic.jpg";
 import nortonCrest from "./assets/norton-avatar.svg";
@@ -468,19 +469,7 @@ export default function App() {
               />
             }
           />
-          <Route
-            path="/about"
-            element={
-              <div style={{ padding: "20px" }}>
-                <h2>Imperial Proclamation</h2>
-                <p>
-                  From Eureka Lodgings, 624 Commercial Street: Know all Citizens that His
-                  Imperial Majesty Norton I, Emperor of these United States and Protector of
-                  Mexico, holds daily court to hear petitions and safeguard San Francisco.
-                </p>
-              </div>
-            }
-          />
+          <Route path="/about" element={<About />} />
         </Routes>
       </div>
     </div>
