@@ -1,4 +1,13 @@
+/**
+ * @fileoverview Historical biography view presenting Emperor Norton I's life and proclamations.
+ */
+
 import "./About.css";
+
+/**
+ * Displays Emperor Norton's biography as a first-person proclamation.
+ * @returns {JSX.Element} The About page view.
+ */
 
 /** Displays Emperor Norton's biography as a first-person proclamation. */
 export default function About() {

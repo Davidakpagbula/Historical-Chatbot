@@ -10,6 +10,11 @@ import Navbar from "./navbar.jsx";
 import HowToPlay from "./pages/How_to_play.jsx";
 import Settings from "./pages/Settings.jsx";
 
+/**
+ * Default accessibility, narration, and royal title preferences.
+ * @type {import("./pages/Settings.jsx").SettingsState}
+ */
+
 const DEFAULT_SETTINGS = {
   darkMode: false,
   voiceNarration: false,
@@ -67,6 +72,13 @@ export default function App() {
     document.body.classList.toggle("dark-mode", settings.darkMode);
     document.documentElement.setAttribute("data-text-scale", settings.textScale);
   }, [settings]);
+
+/**
+ * Updates a single user preference key in state (persisted via effect to localStorage).
+ * @param {keyof DEFAULT_SETTINGS} key Setting property name.
+ * @param {boolean | number | string} value New value for the setting.
+ * @returns {void}
+ */
 
   const updateSetting = (key, value) => {
     setSettings((prev) => ({ ...prev, [key]: value }));
@@ -137,6 +149,12 @@ export default function App() {
     utterance.volume = settings.voiceVolume ?? 1;
     window.speechSynthesis.speak(utterance);
   };
+
+/**
+ * Confirms the user's declared speaker name and returns focus to the chat input.
+ * @param {React.FormEvent<HTMLFormElement>} e Form submission event.
+ * @returns {void}
+ */
 
   const handleNameSubmit = (e) => {
     e.preventDefault();
