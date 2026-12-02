@@ -7,6 +7,7 @@ import profilePic from "./assets/Norton_profile_pic.jpg";
 import nortonCrest from "./assets/norton-avatar.svg";
 import parchmentBg from "./assets/parchment.svg";
 import Navbar from "./navbar.jsx";
+import HowToPlay from "./pages/How_to_play.jsx";
 import Settings from "./pages/Settings.jsx";
 
 const DEFAULT_SETTINGS = {
@@ -18,8 +19,14 @@ const DEFAULT_SETTINGS = {
   titleDomain: ""
 };
 
-// Get the time for the timestamps
+/** Creates an ISO timestamp for a new chat message. */
 const getTimestamp = () => new Date().toISOString();
+
+/**
+ * Formats a stored ISO timestamp as a local time for display.
+ * @param {string} timestamp ISO date-time string.
+ * @returns {string} Localized time in hours and minutes.
+ */
 const formatTimestamp = (timestamp) =>
   new Date(timestamp).toLocaleTimeString([], {
     hour: "numeric",
@@ -29,6 +36,7 @@ const formatTimestamp = (timestamp) =>
 // Add a delay for the chatbot so the typing indicator is visible
 const BOT_RESPONSE_DELAY_MS = 1500;
 
+/** Renders the chat experience and its settings, About, and guide pages. */
 export default function App() {
   const [settings, setSettings] = useState(() => {
     try {
@@ -116,6 +124,11 @@ export default function App() {
     loadSuggestions();
   }, []);
 
+  /**
+   * Reads a reply aloud when voice narration is enabled.
+   * Cancels any narration already in progress before speaking.
+   * @param {string} text Reply text to narrate.
+   */
   const speakReply = (text) => {
     if (!settings.voiceNarration || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
@@ -139,6 +152,10 @@ export default function App() {
       : settings.titleRank || "";
   const titledSpeaker = courtTitle ? `${courtTitle} ${displayName}` : displayName;
 
+  /**
+   * Returns the Emperor's mood label for the current favour and banishment state.
+   * @returns {string} The current mood label.
+   */
   const getEmperorMood = () => {
     if (isBanished || imperialFavour <= 0) return "Banished";
     if (imperialFavour >= 80) return "Delighted";
@@ -147,6 +164,9 @@ export default function App() {
     return "Displeased";
   };
 
+  /**
+   * Spends 30 Norton Dollars to lift banishment and restore Imperial Favour.
+   */
   const handleBuyPardon = () => {
     if (nortonDollars < 30) return;
     setNortonDollars((prev) => prev - 30);
@@ -161,6 +181,12 @@ export default function App() {
     speakReply(pardonText);
   };
 
+  /**
+   * Sends a chat message and appends the Emperor's response to the conversation.
+   * @param {React.FormEvent<HTMLFormElement> | undefined} [e] Form event, omitted for suggested prompts.
+   * @param {string} [messageOverride] Message text supplied by a suggested prompt.
+   * @returns {Promise<void>}
+   */
   const handleSend = async (e, messageOverride) => {
     e?.preventDefault();
 
@@ -256,7 +282,7 @@ export default function App() {
     }
   };
 
-  // handle the start of the chat
+  /** Resets the conversation, favour, currency, and banishment state. */
   const handleClear = () => {
     setMessages([
       { id: Date.now(), sender: "bot", text: "Speak.", timestamp: getTimestamp() }
@@ -470,6 +496,7 @@ export default function App() {
             }
           />
           <Route path="/about" element={<About />} />
+          <Route path="/how-to-play" element={<HowToPlay />} />
         </Routes>
       </div>
     </div>
