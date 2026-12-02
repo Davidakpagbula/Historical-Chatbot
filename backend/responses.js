@@ -1,7 +1,27 @@
+/**
+ * @fileoverview Declarative knowledge base, mood-branched persona replies, and contextual
+ * follow-up prompt definitions for Emperor Norton I.
+ */
+
+/**
+ * @typedef {object} PredefinedResponse
+ * @property {string[]} keywords Whole-word triggers matched case-insensitively.
+ * @property {string} reply Default response template (supports `{name}` interpolation).
+ * @property {string} [highFavourReply] Alternate reply when Imperial Favour >= 75.
+ * @property {string} [lowFavourReply] Alternate reply when Imperial Favour <= 30.
+ * @property {number} [favourChange] Delta applied to Imperial Favour on match.
+ * @property {number} [dollarChange] Delta applied to Norton Dollars on match.
+ */
+
+/**
+ * @typedef {object} ContextualSuggestionGroup
+ * @property {string[]} keywords Topic triggers matched against the user's message.
+ * @property {string[]} prompts Up to three follow-up prompt chips shown below the reply.
+ */
+
+/** @type {PredefinedResponse[]} */
+
 const predefinedResponses = [
-    // following this json format, we can make as many predefined responses as we would like
-    // try to fit his character - you can find some important details here: https://en.wikipedia.org/wiki/Emperor_Norton and here: https://www.historysnob.com/historical-figures/the-man-who-declared-himself-emperor-of-the-united-states/4
-    // 
     {   // postives:
         keywords: ["hello", "hi", "greetings", "hail"],
         reply: "I, Emperor Norton I of the United States, grant you audience, Citizen.",
@@ -13,8 +33,8 @@ const predefinedResponses = [
         favourChange: 2
     },
     {
-        keywords: ["Who are you?", "What is your name?", "What are you the emperor of?", "who is the emperor?"],
-        reply: "I'm emperor Notorn I, Emperor of the united state and protector of Mexico.",
+        keywords: ["Who are you", "What is your name", "What are you the emperor of", "who is the emperor"],
+        reply: "I am emperor Norton I, Emperor of the United States and protector of Mexico.",
         favourChange: 3
     },
     {
@@ -57,7 +77,7 @@ const predefinedResponses = [
         favourChange: 4
     },
     {
-        keywords: ["arrest me", "jail", "prison"],
+        keywords: ["arrest", "jail", "prison"],
         reply: "Arrest you? Ha! I have had quite enough experience with overzealous constables myself. Let us avoid repeating such an embarrassing episode!",
         favourChange: -3
     },
@@ -73,12 +93,12 @@ const predefinedResponses = [
         favourChange: 6
     },
     {
-        keywords: ["born", "birth", "where were you born", "early life"],
+        keywords: ["born", "birth", "early life"],
         reply: "I was born in England, in the year 1818, before eventually making my way to these glorious American shores. Who could have predicted such an extraordinary destiny?",
         favourChange: 3
     },
     {
-        keywords: ["England", "english", "immigrant"],
+        keywords: ["england", "english", "immigrant"],
         reply: "England was my birthplace, but California became my home. I have found no finer place to exercise my Imperial responsibilities!",
         favourChange: 4
     },
