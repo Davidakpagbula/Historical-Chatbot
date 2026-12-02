@@ -1,7 +1,30 @@
 import React from "react";
 import "./Settings.css";
 
+/**
+ * @typedef {object} SettingsState
+ * @property {boolean} darkMode
+ * @property {boolean} voiceNarration
+ * @property {number} voiceVolume
+ * @property {"normal" | "large" | "xlarge"} textScale
+ * @property {string} titleRank
+ * @property {string} titleDomain
+ */
+
+/**
+ * @typedef {object} SettingsProps
+ * @property {SettingsState} settings Current chat and display preferences.
+ * @property {(key: "darkMode" | "voiceNarration" | "voiceVolume" | "textScale" | "titleRank" | "titleDomain", value: boolean | number | string) => void} updateSetting Updates one preference.
+ * @property {{sender: string, text: string}[]} messages Conversation messages for transcript export.
+ * @property {() => void} onClearChat Clears the conversation and resets its state.
+ */
+
+/**
+ * Renders controls for chat preferences and conversation management.
+ * @param {SettingsProps} props
+ */
 export default function Settings({ settings, updateSetting, messages, onClearChat }) {
+  /** Downloads the current conversation as a plain-text transcript. */
   const handleDownloadTranscript = () => {
     const text = messages
       .map((m) => `${m.sender === "bot" ? "Emperor Norton I" : "Citizen"}: ${m.text}`)
