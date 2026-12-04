@@ -27,7 +27,7 @@ Make sure you have **Node.js** and **npm** installed on your machine.
 2. **Install backend dependencies and start the Express server:**
    ```bash
    npm install
-   node server.js
+   cd backend
    npm start
    ```
    The server should now be running at `http://localhost:5000`.
@@ -39,6 +39,12 @@ Make sure you have **Node.js** and **npm** installed on your machine.
    npm install
    npm run dev
    ```
+4. **Setting up the External LLM (*Optional*)**
+   Create a new file in the backend folder called **.env** And create the following variable:
+   ```bash
+   GROQ_API_URL = 'YOUR API KEY HERE'
+   ```
+   (get an API key via groqcloud.com)
 
 4. **Open in your browser:**
    Click on or visit the local URL shown in your terminal (`http://localhost:5173`).
