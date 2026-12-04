@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import "./App.css";
 import About from "./About.jsx";
 import Avatar from "./components/Profile_pic.jsx";
+import { YouTubeEmbed } from "./components/YouTubeEmbed.jsx";
 import profilePic from "./assets/Norton_profile_pic.jpg";
 import nortonCrest from "./assets/norton-avatar.svg";
 import parchmentBg from "./assets/parchment.svg";
@@ -265,7 +266,9 @@ export default function App() {
           timestamp: getTimestamp(),
           suggestions: Array.isArray(data.suggestions)
             ? data.suggestions.slice(0, 3)
-            : []
+            : [],
+          videoId: data.videoId || null,
+          image: data.image || null
         }
       ]);
 
@@ -422,6 +425,15 @@ export default function App() {
                 {msg.sender === "bot" ? "Emperor Norton I" : titledSpeaker}
               </span>
               <div className="message-bubble">{msg.text}</div>
+              {msg.sender === "bot" && msg.image?.id === "norton-uniform" && (
+                <figure className="message-image">
+                  <img src={msg.image.url} alt={msg.image.alt} loading="lazy" />
+                  <figcaption>{msg.image.caption}</figcaption>
+                </figure>
+              )}
+              {msg.sender === "bot" && msg.videoId && (
+                <YouTubeEmbed videoId={msg.videoId} />
+              )}
               {msg.timestamp && (
                 <time className="message-time" dateTime={msg.timestamp}>
                   {formatTimestamp(msg.timestamp)}
