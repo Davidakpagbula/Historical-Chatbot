@@ -33,7 +33,7 @@ const predefinedResponses = [
         favourChange: 2
     },
     {
-        keywords: ["Who are you", "What is your name", "What are you the emperor of", "who is the emperor"],
+        keywords: ["who are you", "What is your name", "What are you the emperor of", "who is the emperor"],
         reply: "I am emperor Norton I, Emperor of the United States and protector of Mexico.",
         favourChange: 3
     },
@@ -118,6 +118,17 @@ const predefinedResponses = [
         favourChange: 3
     },
     {
+        keywords: ["portrait", "photo", "photograph", "uniform"],
+        reply: "Behold, Citizen, an imperial portrait of your sovereign in full regalia! The officers at the Presidio furnished this military-style coat, which I wear with proper dignity.",
+        favourChange: 7,
+        image: {
+            id: "norton-uniform",
+            url: "https://upload.wikimedia.org/wikipedia/commons/2/21/Emperor_Joshua_A._Norton_I.jpg",
+            alt: "Full-length 1880 portrait of Emperor Norton wearing his military-style uniform",
+            caption: "Full-length portrait of Emperor Norton in his uniform, photographed in 1880."
+        }
+    },
+    {
         keywords: ["opera", "theatre", "theater", "show"],
         reply: "The theatre is a wonderful institution! I have always maintained that the arts are essential to a cultured and respectable civilisation.",
         favourChange: 5
@@ -177,8 +188,9 @@ const predefinedResponses = [
 
     {
     keywords: ["music", "song", "anthem", "march", "band", "play"],
-    reply: "Ah, nothing stirs the imperial spirit like a proper brass march down Market Street! Strike up the band, Citizen!", //Spotify Link should go here
+    reply: "A stirring selection, Citizen! George F. Root composed “The Battle Cry of Freedom” in 1862, in my own time. This modern performance by the 2nd South Carolina String Band gives the old song fresh voice!",
     favourChange: 7,
+    videoId: "XBzH_64VdBo",
     },
 
     {

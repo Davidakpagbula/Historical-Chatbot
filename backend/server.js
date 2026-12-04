@@ -38,6 +38,8 @@ const GROQ_MODEL = 'openai/gpt-oss-120b';
  * @property {number} nortonDollars Updated Norton Dollar balance.
  * @property {boolean} banished Whether the user is currently banished from court.
  * @property {string[]} suggestions Up to three follow-up prompt suggestions.
+ * @property {string|null} [videoId] Optional YouTube video ID for the reply.
+ * @property {{id: string, alt: string, caption: string}|null} [image] Optional response image metadata.
  */
 
 /**
@@ -214,7 +216,9 @@ app.post('/api/chat', async (req, res) => {
       imperialFavour: updatedFavour,
       nortonDollars: updatedDollars,
       banished: false,
-      suggestions: getSuggestions(message)
+      suggestions: getSuggestions(message),
+      videoId: match.videoId || null,
+      image: match.image || null
     });
   }
 

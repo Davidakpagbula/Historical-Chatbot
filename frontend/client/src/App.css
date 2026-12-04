@@ -283,6 +283,27 @@ input {
   letter-spacing: 0.2px;
 }
 
+.message-image {
+  width: min(100%, 320px);
+  margin: 10px 0 0;
+}
+
+.message-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #9e7722;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(38, 25, 13, 0.16);
+}
+
+.message-image figcaption {
+  margin-top: 5px;
+  color: #72685a;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
 /* clickable suggested prompt */
 .suggested-prompts {
   display: flex;
@@ -530,6 +551,10 @@ body.dark-mode .suggested-prompt:focus-visible {
 }
 
 body.dark-mode .message-time {
+  color: #b7ad9a;
+}
+
+body.dark-mode .message-image figcaption {
   color: #b7ad9a;
 }
 
