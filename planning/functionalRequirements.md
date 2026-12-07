@@ -1,6 +1,6 @@
 # Functional Requirements — Historical Figure: Interactive Conversational Experience
 
-All 12 functional requirements are organized logically by feature area with consistent hierarchical numbering (`1.1`, `1.2`, `2.1`, etc.) and written without technical implementation details.
+All 12 functional requirements are organised logically by feature area with consistent hierarchical numbering (`1.1`, `1.2`, `2.1`, etc.) and written without technical implementation details.
 
 ---
 
