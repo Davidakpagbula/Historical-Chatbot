@@ -1,7 +1,5 @@
 # Requirements Specification — Historical Figure: Interactive Conversational Experience
 
-All **24 functional requirements** and **12 non-functional requirements** are organised logically by feature and quality area with consistent hierarchical numbering (`1.1`, `1.2`, `2.1`, etc.) and written without technical implementation details.
-
 ---
 
 ## Functional Requirements
