@@ -1,7 +1,5 @@
 # Requirements Specification — Historical Figure: Interactive Conversational Experience
 
----
-
 ## Functional Requirements
 
 ### Summary Table
