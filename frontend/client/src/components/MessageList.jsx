@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import Avatar from "./Profile_pic.jsx";
+import Avatar from "./Norton_avatar.jsx";
 import { YouTubeEmbed } from "./YouTubeEmbed.jsx";
 import profilePic from "../assets/Norton_profile_pic.jpg";
 import parchmentBg from "../assets/parchment.svg";
