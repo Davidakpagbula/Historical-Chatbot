@@ -116,3 +116,5 @@
 *   **FR5.4 — Conversation and Game-State Reset** *(Should Have)*
     *   **Requirement:** The Home and Settings views shall provide reset controls that clear conversation history, restore Imperial Favour to 50% and Norton Dollars to $0, and lift banishment, while retaining the declared name, unlocked Treasury items, and Settings preferences.
     *   **Acceptance Check:** Change the conversation and game state, activate each reset control, and verify the conversation and listed game values reset while the declared name, unlocks, and preferences remain unchanged.
+
+*Table 1: functional requirement table*

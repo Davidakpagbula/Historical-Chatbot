@@ -68,3 +68,5 @@
 *   **NFR6.2 — Graceful Error Handling** *(Should Have)*
     *   **Requirement:** The system shall handle backend and embedded-media failures without crashing: show backend availability within 10 seconds, restore the online status after recovery, and keep reply text and chat usable when media or voice features are unavailable.
     *   **Acceptance Check:** Stop and restart the backend and verify the status changes to Offline and back within 10 seconds; simulate failed media and unavailable voice synthesis and verify the reply text and navigation remain usable with a clear fallback for failed media.
+
+*Table 2: Non-functional requirement table*

@@ -1,6 +1,6 @@
 import React, { useState, useRef } from "react";
 import { Routes, Route } from "react-router-dom";
-import Navbar from "./navbar.jsx";
+import Navbar from "./components/navbar.jsx";
 import HowToPlay from "./pages/How_to_play.jsx";
 import About from "./pages/About.jsx";
 import Settings from "./pages/Settings.jsx";
