@@ -18,6 +18,7 @@ export default function StatsBar({
     if (imperialFavour >= 25) return "Indifferent";
     return "Displeased";
   };
+  const favourHue = Math.max(0, Math.min(100, imperialFavour)) * 1.2;
 
   return (
     <div className="stats-bar">
@@ -46,7 +47,10 @@ export default function StatsBar({
         <div className="favour-bar-track">
           <div
             className="favour-bar-fill"
-            style={{ width: `${imperialFavour}%` }}
+            style={{
+              width: `${imperialFavour}%`,
+              backgroundColor: `hsl(${favourHue} 75% 45%)`
+            }}
           />
         </div>
       </div>
