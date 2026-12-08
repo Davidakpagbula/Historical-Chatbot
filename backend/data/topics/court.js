@@ -29,7 +29,8 @@ module.exports = [
     favourChange: 3
   },
   {
-    keywords: ["how are you", "how are things", "how is your day"],
+    keywords: ["how are you", "how are things", "how is your day", "how it going", "how is it going", "how's it going", "hows it going"
+    ],
     reply: "Splendidly, Citizen! The affairs of the Empire are proceeding most satisfactorily, and I have yet to encounter a problem that cannot be solved with a royal proclamation.",
     highFavourReply: "Never better, {name}! Particularly now that one of my finest subjects has come to visit!",
     lowFavourReply: "I have endured better days, and certainly better company. What is it?",

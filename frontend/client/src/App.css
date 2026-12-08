@@ -113,8 +113,7 @@ input {
 
 .favour-bar-fill {
   height: 100%;
-  background-color: #c59b27;
-  transition: width 0.3s;
+  transition: width 0.3s, background-color 0.3s;
 }
 
 /* Compact Citizen Name Strip (distinct from the bottom message bar) */
@@ -955,10 +954,6 @@ body.gold-theme .stats-bar {
   background: linear-gradient(135deg, #3b2a09, #614712);
   color: #f5d77f;
   border-bottom: 2px solid #c59b27;
-}
-
-body.gold-theme .favour-bar-fill {
-  background: linear-gradient(90deg, #c59b27, #f5d77f);
 }
 
 body.gold-theme .user .message-bubble {
