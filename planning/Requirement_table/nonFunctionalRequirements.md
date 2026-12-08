@@ -18,6 +18,8 @@
 | **NFR5.2** | The application shall operate consistently across major modern web browsers (Chrome, Firefox, Safari, and Edge), gracefully degrading if voice synthesis is unsupported. | Non-functional | Should Have | Run a complete user session (name declaration, chatting, Treasury purchase, settings adjustment) in at least three browsers and verify consistent behaviour. |
 | **NFR6.1** | The **Imperial Favour**, **Norton Dollars**, **Court Status**, **Imperial Title Builder**, and **Royal Treasury** mechanics should be intuitive and easy to understand for first-time users. | Non-functional | Should Have | Conduct usability testing with at least 5 users to verify that at least 80% understand what Imperial Favour, Norton Dollars, the Royal Treasury, and settings do without external help. |
 | **NFR6.2** | The system shall handle backend and embedded-media failures without crashing: show backend availability within **10 seconds**, restore the online status after recovery, and keep reply text and chat usable when media or voice features are unavailable. | Non-functional | Should Have | Stop and restart the backend and verify the status changes to Offline and back within 10 seconds; simulate failed media and unavailable voice synthesis and verify the reply text and navigation remain usable with a clear fallback for failed media. |
+---
+*Table 2: Non-functional requirement table*
 
 ### Detailed Non-Functional Requirements Breakdown
 
@@ -68,5 +70,3 @@
 *   **NFR6.2 — Graceful Error Handling** *(Should Have)*
     *   **Requirement:** The system shall handle backend and embedded-media failures without crashing: show backend availability within 10 seconds, restore the online status after recovery, and keep reply text and chat usable when media or voice features are unavailable.
     *   **Acceptance Check:** Stop and restart the backend and verify the status changes to Offline and back within 10 seconds; simulate failed media and unavailable voice synthesis and verify the reply text and navigation remain usable with a clear fallback for failed media.
-
-*Table 2: Non-functional requirement table*

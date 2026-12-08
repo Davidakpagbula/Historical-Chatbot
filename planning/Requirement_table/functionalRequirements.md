@@ -30,8 +30,8 @@
 | **FR5.2** | The system shall retain active session state when navigating between views. After a page reload, Settings preferences and owned Treasury items shall persist; the declared name, conversation history, Imperial Favour, Norton Dollars, and banishment state shall return to their defaults. | Functional | Must Have | Change session state and Settings, navigate between views and verify it remains; reload the page and verify preferences and owned items remain while the name, conversation, favour, dollars, and banishment reset. |
 | **FR5.3** | The system shall allow users to download a plain-text (`.txt`) transcript containing conversation messages in display order with sender labels and message text. Timestamps and media are not included. | Functional | Should Have | Exchange several messages, download the transcript from Settings, and verify the file contains each message in order with the correct sender and text, without timestamps or media. |
 | **FR5.4** | The Home and Settings views shall provide reset controls that clear conversation history, restore Imperial Favour to 50% and Norton Dollars to $0, and lift banishment, while retaining the declared name, unlocked Treasury items, and Settings preferences. | Functional | Should Have | Change the conversation and game state, activate each reset control, and verify the conversation and listed game values reset while the declared name, unlocks, and preferences remain unchanged. |
-
 ---
+*Table 1: functional requirement table*
 
 ### Detailed Functional Requirements Breakdown
 
@@ -116,5 +116,3 @@
 *   **FR5.4 — Conversation and Game-State Reset** *(Should Have)*
     *   **Requirement:** The Home and Settings views shall provide reset controls that clear conversation history, restore Imperial Favour to 50% and Norton Dollars to $0, and lift banishment, while retaining the declared name, unlocked Treasury items, and Settings preferences.
     *   **Acceptance Check:** Change the conversation and game state, activate each reset control, and verify the conversation and listed game values reset while the declared name, unlocks, and preferences remain unchanged.
-
-*Table 1: functional requirement table*
