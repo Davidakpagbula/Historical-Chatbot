@@ -1013,6 +1013,12 @@ html[data-text-scale="xlarge"] {
   .input-area button {
     padding: 0 12px;
   }
+}.about-page {
+  color: #26190d;
+}
+
+body.dark-mode .about-page {
+  color: #f5ebd6;
 }
 
 
