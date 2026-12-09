@@ -1,6 +1,6 @@
 import React from "react";
 import "./Settings.css";
-
+import settingsSeal from "../assets/settings-seal.svg";
 /**
  * @typedef {object} SettingsState
  * @property {boolean} darkMode
@@ -48,6 +48,7 @@ export default function Settings({ settings, updateSetting, messages, onClearCha
   return (
     <div className="settings-page">
       <header className="chat-header">
+        <img src={settingsSeal} alt="Royal Ordinance Seal" className="page-seal" />
         <h1>Imperial Settings</h1>
       </header>
 
