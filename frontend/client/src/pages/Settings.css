@@ -94,6 +94,12 @@ body.gold-theme .setting-item strong {
 
 body.gold-theme .setting-item input[type="checkbox"] {
   accent-color: #c59b27;
+}.settings-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 16px 10px;
 }
 
 
