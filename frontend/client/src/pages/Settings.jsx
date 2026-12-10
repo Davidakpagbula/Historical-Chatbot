@@ -1,5 +1,6 @@
 import React from "react";
 import "./Settings.css";
+import "../components/ChatHeader.css";
 import settingsSeal from "../assets/settings-seal.svg";
 /**
  * @typedef {object} SettingsState

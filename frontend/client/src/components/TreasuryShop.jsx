@@ -4,6 +4,7 @@
  */
 
 import React from "react";
+import "./TreasuryShop.css";
 
 /**
  * @typedef {object} ShopItem

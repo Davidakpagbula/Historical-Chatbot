@@ -3,6 +3,7 @@ import Avatar from "./Norton_avatar.jsx";
 import { YouTubeEmbed } from "./YouTubeEmbed.jsx";
 import profilePic from "../assets/Norton_profile_pic.jpg";
 import parchmentBg from "../assets/parchment.svg";
+import "./MessageList.css";
 
 const formatTimestamp = (timestamp) =>
   new Date(timestamp).toLocaleTimeString([], {

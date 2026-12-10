@@ -94,7 +94,28 @@ body.gold-theme .setting-item strong {
 
 body.gold-theme .setting-item input[type="checkbox"] {
   accent-color: #c59b27;
-}.settings-header {
+}
+
+body.dark-mode .settings-page {
+  background-color: #182032;
+  color: #f5ebd6;
+}
+
+body.dark-mode .setting-item {
+  background-color: #222d45;
+  color: #f5ebd6;
+  border-color: #c59b27;
+}
+
+body.dark-mode .setting-item strong {
+  color: #f5d77f;
+}
+
+body.dark-mode .setting-item p {
+  color: #d6c7a9;
+}
+
+.settings-header {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -102,4 +123,13 @@ body.gold-theme .setting-item input[type="checkbox"] {
   padding: 20px 16px 10px;
 }
 
+.page-seal {
+  width: 64px;
+  height: 64px;
+  margin-right: 14px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
 

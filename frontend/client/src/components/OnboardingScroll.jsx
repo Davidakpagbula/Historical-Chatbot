@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import "./OnboardingScroll.css";
 
 /**
  * Dismissible Imperial Proclamation scroll modal explaining the basics on first visit.

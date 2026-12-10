@@ -1,5 +1,6 @@
 import React from "react";
 import nortonCrest from "../assets/norton-avatar.svg";
+import "./ChatHeader.css";
 
 /**
  * Displays the Imperial Crest and title banner.

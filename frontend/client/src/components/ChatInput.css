@@ -1,0 +1,92 @@
+.input-area {
+  display: flex;
+  align-items: stretch;
+  padding: 12px clamp(14px, 12vw, 18%);
+  background-color: #e3d4b2;
+  border-top: 3px double #8b7355;
+  gap: 8px;
+}
+
+.input-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background-color: #f9f4e6;
+  color: #26190d;
+  border: 1px solid #8b7355;
+  border-radius: 4px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.92rem;
+}
+
+.input-area input:focus {
+  outline: none;
+  border-color: #162647;
+}
+
+.input-area button {
+  padding: 0 18px;
+  background-color: #162647;
+  color: #f5d77f;
+  border: 1px solid #c59b27;
+  border-radius: 4px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, "Georgia", serif;
+  font-variant: small-caps;
+  font-weight: bold;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.input-area button:hover:not(:disabled) {
+  background-color: #233b6b;
+}
+
+.input-area .clear-btn {
+  padding: 0 14px;
+  background-color: transparent;
+  color: #3d2f20;
+  border: 1px solid #7a603e;
+  font-weight: normal;
+  font-size: 0.88rem;
+}
+
+.input-area .clear-btn:hover {
+  background-color: #5c4934;
+  color: #f5ebd6;
+  border-color: #3d2f20;
+}
+
+.input-area input:disabled,
+.input-area button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+body.dark-mode .input-area .clear-btn {
+  color: #d6c7a9;
+  border-color: #46577a;
+}
+
+body.dark-mode .input-area .clear-btn:hover {
+  background-color: #2a3754;
+  color: #f5d77f;
+  border-color: #c59b27;
+}
+
+body.dark-mode .input-area {
+  background-color: #121929;
+  color: #e5dcc5;
+  border-color: #3a4664;
+}
+
+@media (max-width: 600px) {
+  .input-area {
+    padding: 10px 12px;
+  }
+
+  .input-area button {
+    padding: 0 12px;
+  }
+}
