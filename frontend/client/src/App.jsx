@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/navbar.jsx";
 import HowToPlay from "./pages/How_to_play.jsx";
@@ -132,7 +132,12 @@ export default function App() {
           <Route
             path="/settings"
             element={
-              <Settings settings={settings} updateSetting={updateSetting} />
+              <Settings
+                settings={settings}
+                updateSetting={updateSetting}
+                messages={messages}
+                onClearChat={handleClear}
+              />
             }
           />
           <Route path="*" element={chatPage} />
