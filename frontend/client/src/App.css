@@ -1013,6 +1013,20 @@ html[data-text-scale="xlarge"] {
   .input-area button {
     padding: 0 12px;
   }
+}.about-page {
+  color: #26190d;
+}
+
+body.dark-mode .about-page {
+  color: #f5ebd6;
+}.page-seal {
+  width: 64px;
+  height: 64px;
+  margin-right: 14px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 
