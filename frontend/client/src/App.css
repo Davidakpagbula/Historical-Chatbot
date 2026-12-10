@@ -950,7 +950,9 @@ body.gold-theme .chat-container {
 }
 
 body.gold-theme .chat-header,
-body.gold-theme .stats-bar {
+body.gold-theme .stats-bar,
+body.gold-theme .about-page-header,
+body.gold-theme .how-to-play-header {
   background: linear-gradient(135deg, #3b2a09, #614712);
   color: #f5d77f;
   border-bottom: 2px solid #c59b27;
