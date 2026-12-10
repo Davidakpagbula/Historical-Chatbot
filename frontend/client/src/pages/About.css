@@ -4,6 +4,11 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0;
+  color: #26190d;
+}
+
+body.dark-mode .about-page {
+  color: #f5ebd6;
 }
 
 .about-page-header {

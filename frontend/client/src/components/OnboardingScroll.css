@@ -1,0 +1,176 @@
+.scroll-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(12, 19, 34, 0.72);
+  backdrop-filter: blur(2px);
+  animation: fadeInBackdrop 0.2s ease-out;
+}
+
+.imperial-scroll {
+  width: min(500px, 94vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: unrollScroll 0.28s ease-out;
+}
+
+.scroll-roller {
+  width: 104%;
+  height: 16px;
+  background: linear-gradient(180deg, #8c6623 0%, #c59b27 45%, #5e4212 100%);
+  border: 1px solid #3d2a09;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  position: relative;
+  z-index: 2;
+}
+
+.scroll-body {
+  position: relative;
+  width: 96%;
+  box-sizing: border-box;
+  padding: 22px 24px 20px;
+  background: linear-gradient(180deg, #fbf5e6 0%, #efe2c4 100%);
+  color: #26190d;
+  border-left: 3px double #8b7355;
+  border-right: 3px double #8b7355;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.scroll-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: 1px solid transparent;
+  color: #5c4934;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.scroll-close-btn:hover {
+  background-color: rgba(92, 73, 52, 0.12);
+  color: #162647;
+}
+
+.scroll-kicker {
+  display: block;
+  text-align: center;
+  font-size: 0.78rem;
+  font-variant: small-caps;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  color: #8a6214;
+  margin-bottom: 4px;
+}
+
+.scroll-body h2 {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 1.35rem;
+  font-variant: small-caps;
+  color: #162647;
+  border-bottom: 1px solid #c59b27;
+  padding-bottom: 8px;
+}
+
+.scroll-intro {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #4a3825;
+  line-height: 1.45;
+}
+
+.scroll-rules {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background-color: rgba(255, 252, 244, 0.72);
+  border: 1px solid #cbb489;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.88rem;
+  line-height: 1.42;
+}
+
+.scroll-rules strong {
+  color: #162647;
+  font-variant: small-caps;
+}
+
+.scroll-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.scroll-cta-btn {
+  padding: 8px 22px;
+  background-color: #162647;
+  color: #f5d77f;
+  border: 1px solid #c59b27;
+  border-radius: 4px;
+  font-variant: small-caps;
+  font-weight: bold;
+  font-size: 0.95rem;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.scroll-cta-btn:hover {
+  background-color: #233b6b;
+}
+
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes unrollScroll {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scaleY(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+body.dark-mode .scroll-body {
+  background: linear-gradient(180deg, #222d45 0%, #182032 100%);
+  color: #f5ebd6;
+  border-color: #c59b27;
+}
+
+body.dark-mode .scroll-kicker,
+body.dark-mode .scroll-body h2,
+body.dark-mode .scroll-rules strong {
+  color: #f5d77f;
+}
+
+body.dark-mode .scroll-intro,
+body.dark-mode .scroll-close-btn {
+  color: #d6c7a9;
+}
+
+body.dark-mode .scroll-rules {
+  background-color: rgba(18, 25, 41, 0.65);
+  border-color: #46577a;
+}

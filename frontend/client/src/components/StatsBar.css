@@ -1,0 +1,65 @@
+.stats-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px clamp(16px, 5vw, 8%);
+  background-color: #21345c;
+  border-bottom: 2px solid #c59b27;
+  color: #f5ebd6;
+  font-size: 0.85rem;
+  font-variant: small-caps;
+}
+
+.stats-bar strong {
+  color: #f5d77f;
+}
+
+.treasury-toggle-btn {
+  margin-left: 8px;
+  padding: 2px 8px;
+  background-color: #162647;
+  color: #f5d77f;
+  border: 1px solid #c59b27;
+  font-variant: small-caps;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.treasury-toggle-btn:hover {
+  background-color: #233b6b;
+}
+
+.favour-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.favour-bar-track {
+  width: 140px;
+  height: 8px;
+  background-color: #0f1b33;
+  border: 1px solid #c59b27;
+}
+
+.favour-bar-fill {
+  height: 100%;
+  transition: width 0.3s, background-color 0.3s;
+}
+
+@media (max-width: 600px) {
+  .stats-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+
+  .favour-display,
+  .favour-bar-track {
+    width: 100%;
+    align-items: flex-start;
+  }
+}

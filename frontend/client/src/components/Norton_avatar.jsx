@@ -4,7 +4,7 @@
  */
 
 import { useState } from "react";
-import "../App.css";
+import "./Norton_avatar.css";
 
 /**
  * @typedef {object} AvatarProps

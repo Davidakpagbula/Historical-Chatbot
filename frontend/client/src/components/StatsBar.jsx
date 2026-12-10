@@ -1,4 +1,5 @@
 import React from "react";
+import "./StatsBar.css";
 
 /**
  * Displays the user's Norton Dollar balance, Treasury toggle, Court Scroll trigger, and Imperial Favour bar.

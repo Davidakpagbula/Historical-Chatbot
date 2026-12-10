@@ -1,4 +1,5 @@
 import React from "react";
+import "./ChatInput.css";
 
 /**
  * Renders the bottom message input bar with Send/Pardon and Reset actions.

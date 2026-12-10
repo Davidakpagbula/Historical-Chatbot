@@ -1,4 +1,5 @@
 import React from "react";
+import "./NameBar.css";
 
 /**
  * Allows the user to declare or edit their speaker name.
