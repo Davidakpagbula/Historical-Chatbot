@@ -13,6 +13,17 @@ import "./How_to_play.css";
 /** @type {GuideFeature[]} */
 const guideFeatures = [
   {
+    id: "court-scroll",
+    label: "Court Scroll",
+    title: "Reopen the welcome scroll",
+    description:
+      "The Court Scroll repeats the introductory proclamation and its essential rules.",
+    steps: [
+      "Select Court Scroll above the conversation to open it again.",
+      "Select Enter the Court or the close button when you are ready to return."
+    ]
+  },
+  {
     id: "audience",
     label: "Begin an audience",
     title: "Begin your audience",
@@ -42,7 +53,8 @@ const guideFeatures = [
       "Imperial Favour reflects the Emperor's opinion of your conduct. Your messages can raise or lower it, and the meter shows your current standing.",
     steps: [
       "Keep an eye on the mood label and favour bar.",
-      "If favour reaches zero, you are banished from the Empire."
+      "If favour reaches zero, you are banished from the Empire.",
+      "Never say “Frisco”: it costs 35 Favour and $25 Norton Dollars, and can cause banishment when your Favour is 35 or lower."
     ]
   },
   {
@@ -54,6 +66,18 @@ const guideFeatures = [
     steps: [
       "Your balance is displayed above the conversation.",
       "If banished, you can pay $30 for a pardon when your balance allows."
+    ]
+  },
+  {
+    id: "treasury",
+    label: "Royal Treasury",
+    title: "Shop at the Royal Treasury",
+    description:
+      "Spend Norton Dollars on Imperial Favour boosts, noble titles, and the Imperial Gold Regalia theme.",
+    steps: [
+      "Select Treasury beside your balance to see the available items and prices.",
+      "Choose Buy when you have enough Norton Dollars. Permanent items you already own are marked Owned.",
+      "Favour boosts take effect immediately, while purchased titles and the Gold Regalia theme are saved to your court."
     ]
   },
   {
